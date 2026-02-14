@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Valentine's Day ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins', sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background: linear-gradient(135deg,#ff4e8a,#ff758c,#ff9a9e);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    color:white;
+    text-align:center;
+}
+
+/* 💎 3D Animated Background */
+.bg{
+    position:fixed;
+    width:100%;
+    height:100%;
+    top:0;
+    left:0;
+    overflow:hidden;
+    z-index:-1;
+}
+
+.circle{
+    position:absolute;
+    border-radius:50%;
+    background:rgba(255,255,255,0.15);
+    animation: move 20s linear infinite;
+}
+
+@keyframes move{
+    0%{ transform:translateY(0) rotate(0deg);}
+    100%{ transform:translateY(-100vh) rotate(360deg);}
+}
+
+/* 🌹 Rose Petals */
+.petal{
+    position:absolute;
+    top:-50px;
+    width:25px;
+    height:25px;
+    background:url('https://cdn-icons-png.flaticon.com/512/833/833472.png') no-repeat center/contain;
+    animation: fall linear infinite;
+    opacity:0.8;
+}
+@keyframes fall{
+    0%{ transform:translateY(-10px) rotate(0deg);}
+    100%{ transform:translateY(110vh) rotate(360deg);}
+}
+
+/* ❤️ Floating Hearts */
+.heart{
+    position:absolute;
+    bottom:-10px;
+    font-size:20px;
+    animation: float 6s linear infinite;
+}
+@keyframes float{
+    0%{ transform:translateY(0); opacity:1;}
+    100%{ transform:translateY(-100vh); opacity:0;}
+}
+
+/* 💎 Glass Card */
+.card{
+    width:90%;
+    max-width:400px;
+    background: rgba(255,255,255,0.15);
+    padding:25px;
+    border-radius:20px;
+    backdrop-filter: blur(15px);
+    box-shadow:0 10px 30px rgba(0,0,0,0.3);
+    animation: fadeIn 1.5s ease-in-out;
+}
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(40px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+h1{ font-size:28px; margin-bottom:10px; }
+p{ font-size:16px; margin-bottom:15px; }
+
+button{
+    padding:10px 18px;
+    border:none;
+    border-radius:25px;
+    cursor:pointer;
+    margin:6px;
+    font-size:14px;
+    transition:0.3s;
+}
+.yes{ background:white; color:#ff4e8a;}
+.no{ background:#ff2e63; color:white;}
+button:hover{ transform:scale(1.1); }
+
+.counter{ margin-top:10px; font-size:14px; }
+
+/* Slideshow */
+.slideshow{
+    margin-top:15px;
+    width:100%;
+    height:200px;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 8px 20px rgba(0,0,0,0.4);
+}
+.slideshow img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:none;
+}
+.slideshow img.active{
+    display:block;
+    animation: fade 1s ease-in-out;
+}
+@keyframes fade{
+    from{opacity:0;}
+    to{opacity:1;}
+}
+
+/* Popup */
+.popup{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.6);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    visibility:hidden;
+}
+.popup-content{
+    background:white;
+    color:#ff2e63;
+    padding:25px;
+    border-radius:15px;
+    width:80%;
+    max-width:300px;
+}
+
+/* Music Button */
+.music-btn{
+    position:fixed;
+    top:15px;
+    right:15px;
+    background:white;
+    color:#ff4e8a;
+    border-radius:50%;
+    width:45px;
+    height:45px;
+    font-size:18px;
+}
+
+/* Responsive */
+@media (max-width:480px){
+    h1{ font-size:22px; }
+    p{ font-size:14px; }
+    .slideshow{ height:160px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg" id="bg"></div>
+
+<audio id="bgMusic" loop>
+    <source src="Unnaivida.mp3" type="audio/mpeg">
+</audio>
+<button class="music-btn" onclick="toggleMusic()">🎵</button>
+
+<div class="card">
+    <h1>Happy Valentine's Day ❤️</h1>
+    <p>You are my forever & always 💕</p>
+
+    <button class="yes" onclick="showLove()">Yes 💖</button>
+    <button class="no" onmouseover="moveButton()">No 😜</button>
+
+    <div class="counter">
+        Love Clicks: <span id="count">0</span>
+    </div>
+
+    <div class="slideshow">
+        <img src="IMG_20250218_142832_0541.jpg" class="active">
+        <img src="IMG_20230904_143322_0735.jpg">
+        <img src="IMG_20230830_233019_0751.jpg">
+    </div>
+</div>
+
+<div class="popup" id="popup">
+    <div class="popup-content">
+        <h2>Yayyyy!!! 💕</h2>
+        <p>Forever Together
+            my kediyarehhhh love you soo much pondatii ❤️</p>
+        <button onclick="closePopup()">Close</button>
+    </div>
+</div>
+
+<script>
+// 💎 Create 3D Background Circles
+for(let i=0;i<20;i++){
+    let circle=document.createElement("div");
+    circle.classList.add("circle");
+    circle.style.width=Math.random()*100+50+"px";
+    circle.style.height=circle.style.width;
+    circle.style.left=Math.random()*100+"vw";
+    circle.style.top=Math.random()*100+"vh";
+    circle.style.animationDuration=(Math.random()*20+10)+"s";
+    document.getElementById("bg").appendChild(circle);
+}
+
+// 🌹 Rose Petals
+setInterval(()=>{
+    const petal=document.createElement("div");
+    petal.classList.add("petal");
+    petal.style.left=Math.random()*100+"vw";
+    petal.style.animationDuration=(Math.random()*3+4)+"s";
+    document.body.appendChild(petal);
+    setTimeout(()=>petal.remove(),7000);
+},300);
+
+// ❤️ Floating Hearts
+setInterval(()=>{
+    const heart=document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML="❤️";
+    heart.style.left=Math.random()*100+"vw";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),6000);
+},600);
+
+// Slideshow
+let slides=document.querySelectorAll(".slideshow img");
+let index=0;
+setInterval(()=>{
+    slides[index].classList.remove("active");
+    index=(index+1)%slides.length;
+    slides[index].classList.add("active");
+},3000);
+
+// Love Counter + Popup
+let count=0;
+function showLove(){
+    count++;
+    document.getElementById("count").innerText=count;
+    document.getElementById("popup").style.visibility="visible";
+}
+function closePopup(){
+    document.getElementById("popup").style.visibility="hidden";
+}
+
+// Moving No Button
+function moveButton(){
+    const btn=document.querySelector(".no");
+    btn.style.position="absolute";
+    btn.style.top=Math.random()*80+"%";
+    btn.style.left=Math.random()*80+"%";
+}
+
+// Music
+let music=document.getElementById("bgMusic");
+function toggleMusic(){
+    if(music.paused){ music.play(); }
+    else{ music.pause(); }
+}
+</script>
+
+</body>
+</html>
